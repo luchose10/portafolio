@@ -13,7 +13,8 @@ Mis trabajos: páginas y plataformas web, apps, videojuegos, videos animados y c
 - **Apps:** PSIMOVA (React, TypeScript, Node.js y PostgreSQL) y Synapty (Flutter y Supabase).
 - **Juegos:** Brote, que se juega dentro de la página, y el tráiler de Goofy Factory Tycoon para Roblox.
 - **Videos animados:** 20 videos cortos separados por género.
-- **Para colegios:** 3 cápsulas animadas sobre el reglamento y la convivencia.
+- **Canales de YouTube:** Pestaña 37, Lic y oddatlas.
+- **Para colegios:** 3 cápsulas animadas sobre el reglamento y la convivencia, y la propuesta en PDF.
 - **Políticas:** privacidad, condiciones de trabajo y seguridad.
 
 ## Cómo está hecho

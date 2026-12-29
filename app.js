@@ -32,18 +32,15 @@ $('enlaces').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)})
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('enlaces').classList.contains('abierto')){menu(false);$('menu').focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',()=>menu(false));
 
-// Ventanas de la portada: el video corre solo en la ventana abierta y mientras se ve
-let pausado=quieto,seVe=false,toque=null;
-const ventanas=[...$('ventanas').children];
-const correr=()=>{for(const p of ventanas){const v=p.querySelector('video');if(!v)continue;p.classList.contains('on')&&seVe&&!pausado?v.play().catch(()=>{}):v.pause()}};
-const abrir=p=>{for(const x of ventanas)x.classList.toggle('on',x===p);correr()};
-for(const p of ventanas){
-  p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')abrir(p)});
-  p.addEventListener('pointerdown',e=>{toque=e.pointerType!=='mouse'&&!p.classList.contains('on')?p:null});
-  p.addEventListener('focus',()=>abrir(p));
-  p.addEventListener('click',e=>{if(toque===p){e.preventDefault();abrir(p)}toque=null});
-}
-new IntersectionObserver(([e])=>{seVe=e.isIntersecting;correr()},{threshold:.15}).observe($('ventanas'));
+// Portada: un marco y cinco opciones. El video corre solo si está elegido y a la vista
+const MARCO=[['Web','PSIMOVA','#psimova','Ver PSIMOVA'],['Apps','Synapty','#synapty','Ver Synapty'],['Juegos','Goofy Factory y Brote','#juegos','Ver juegos'],['Videos','20 videos por género','#shorts','Ver videos'],['Colegios','Cápsulas educativas','#colegios','Ver cápsulas']];
+let pausado=quieto,seVe=false;
+const vistas=[...$('marco').querySelectorAll('img,video')];
+$('elige').innerHTML=MARCO.map(([n,d],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===3}"><b>${n}</b><span>${d}</span></button>`).join('');
+const correr=()=>{for(const v of vistas)if(v.play)v.classList.contains('on')&&seVe&&!pausado?v.play().catch(()=>{}):v.pause()};
+const elegir=i=>{vistas.forEach((v,j)=>v.classList.toggle('on',i===j));marcar($('elige'),$('elige').children[i]);$('verMarco').href=MARCO[i][2];$('verMarco').textContent=MARCO[i][3];$('pausa').hidden=!vistas[i].play;correr()};
+$('elige').addEventListener('click',e=>{const b=e.target.closest('button');if(b)elegir(+b.dataset.i)});
+new IntersectionObserver(([e])=>{seVe=e.isIntersecting;correr()},{threshold:.15}).observe($('marco'));
 const texto=()=>$('pausa').textContent=pausado?'Reproducir':'Pausar';texto();
 $('pausa').onclick=()=>{pausado=!pausado;correr();texto()};
 
@@ -60,19 +57,19 @@ $('psiPie').textContent=PSI[0][2];
 $('psiTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[id,n,t]=PSI[b.dataset.i];marcar($('psiTabs'),b);$('psiImg').src=`media/psi-${id}.jpg`;$('psiImg').alt=`Pantalla ${n} de PSIMOVA`;$('psiPie').textContent=t});
 $('psiTabs').addEventListener('pointerenter',()=>{for(const[id]of PSI)new Image().src=`media/psi-${id}.jpg`},{once:true});
 
-// Videos por género y videos de colegio
-const tarjeta=([id,t,d])=>`<button class="card" type="button" data-id="${id}"><span><img src="media/${id}.jpg" alt="" loading="lazy" width="720" height="1280"></span><b>${t}</b><small>${d}</small></button>`;
-$('chips').innerHTML=[{id:'todos',n:'Todos'},...GENEROS].map((g,i)=>`<button type="button" data-g="${g.id}" aria-pressed="${!i}">${g.n}</button>`).join('');
-$('wall').innerHTML=GENEROS.map(g=>`<div class="gen" data-g="${g.id}"><h3>${g.n}</h3><div class="row">${g.v.map(tarjeta).join('')}</div></div>`).join('');
-$('capsulas').innerHTML=COLEGIOS.v.map(tarjeta).join('');
-let genero='todos',cola=[],pos=0;
-const filtrar=()=>{$('wall').classList.toggle('uno',genero!=='todos');for(const x of document.querySelectorAll('.gen'))x.hidden=genero!=='todos'&&x.dataset.g!==genero};
-$('chips').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;genero=b.dataset.g;marcar($('chips'),b);
-  if(!document.startViewTransition||quieto)return filtrar();
-  const cs=[...$('wall').querySelectorAll('.card')];for(const c of cs)c.style.viewTransitionName='s-'+c.dataset.id;
-  const t=document.startViewTransition(filtrar);t.finished.finally(()=>{for(const c of cs)c.style.viewTransitionName=''});
-});
+// Videos por género (uno a la vez) y videos de colegio
+const mueve=matchMedia('(hover:hover)').matches&&!quieto;
+const pintar=(caja,vs)=>{
+  caja.innerHTML=vs.map(([id,t,d])=>`<button class="card" type="button" data-id="${id}"><span><img src="media/${id}.jpg" alt="" loading="lazy" width="720" height="1280"></span><b>${t}</b><small>${d}</small></button>`).join('');
+  if(mueve)for(const c of caja.children){
+    c.addEventListener('mouseenter',()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=`media/${c.dataset.id}.mp4`;c.firstElementChild.append(v);v.play().catch(()=>{})});
+    c.addEventListener('mouseleave',()=>{const v=c.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}});
+  }
+};
+$('chips').innerHTML=GENEROS.map((g,i)=>`<button type="button" data-g="${g.id}" aria-pressed="${!i}">${g.n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marcar($('chips'),b);pintar($('wall'),GENEROS.find(g=>g.id===b.dataset.g).v)});
+pintar($('wall'),GENEROS[0].v);pintar($('capsulas'),COLEGIOS.v);
+let cola=[],pos=0;
 
 // Visor
 const dv=$('dv');
@@ -85,16 +82,12 @@ const ver=()=>{
 };
 const ir=id=>{pos=cola.findIndex(x=>x.v[0]===id);ver()},mover=d=>{pos=(pos+d+cola.length)%cola.length;ver()};
 const mostrar=(gs,id)=>{cola=gs.flatMap(g=>g.v.map(v=>({g,v})));document.documentElement.style.overflow='hidden';$('dlg').showModal();ir(id)};
-$('wall').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)mostrar(GENEROS.filter(g=>genero==='todos'||g.id===genero),c.dataset.id)});
+$('wall').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)mostrar(GENEROS,c.dataset.id)});
 $('capsulas').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)mostrar([COLEGIOS],c.dataset.id)});
 $('otros').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(b.dataset.id)});
 $('prev').onclick=()=>mover(-1);$('next').onclick=()=>mover(1);$('close').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('close',()=>{document.documentElement.style.overflow='';dv.pause();dv.removeAttribute('src');dv.replaceChildren();dv.load()});
 $('dlg').addEventListener('keydown',e=>{if(e.target===dv)return;if(e.key==='ArrowRight')mover(1);if(e.key==='ArrowLeft')mover(-1)});
-if(matchMedia('(hover:hover)').matches&&!quieto)for(const c of document.querySelectorAll('.card')){
-  c.addEventListener('mouseenter',()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=`media/${c.dataset.id}.mp4`;c.firstElementChild.append(v);v.play().catch(()=>{})});
-  c.addEventListener('mouseleave',()=>{const v=c.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}});
-}
 
 // Contacto: arma el correo según lo que la persona elige
 $('pide').innerHTML=PIDE.map(([id,n])=>`<button type="button" data-p="${id}" aria-pressed="false">${n}</button>`).join('');

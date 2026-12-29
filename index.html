@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <script src="app.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Creative Ads Studio","alternateName":"Luis Cornejo Solución Digital","url":"https://luiscornejo.pages.dev/","logo":"https://luiscornejo.pages.dev/icono.svg","email":"luiscornejo.soluciondigital@gmail.com","sameAs":["https://www.instagram.com/creativeadsstudio426/","https://github.com/luchose10"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Creative Ads Studio","alternateName":"Luis Cornejo Solución Digital","url":"https://luiscornejo.pages.dev/","logo":"https://luiscornejo.pages.dev/icono.svg","email":"luiscornejo.soluciondigital@gmail.com","founder":{"@type":"Person","name":"Luis Cornejo","jobTitle":"Ingeniero en Ejecución en Informática"},"sameAs":["https://www.instagram.com/creativeadsstudio426/","https://github.com/luchose10","https://www.youtube.com/@Pesta%C3%B1a37","https://www.youtube.com/@Lic-e8w","https://www.youtube.com/@oddatlas-k9t"]}</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -35,62 +35,77 @@
 <main id="contenido">
 <div class="hero wrap" id="inicio">
   <div class="yo"><h1><span>Creative </span><span>Ads Studio</span></h1></div>
-  <div class="pres">
-    <p class="rol">Luis Cornejo Solución Digital</p>
+  <div class="mitad pres">
+    <div><p class="rol">Luis Cornejo Solución Digital</p><p class="titulo">Ingeniero en Ejecución en Informática, mención Desarrollo de Sistemas</p></div>
     <div><p class="txt">Hago páginas y plataformas web, apps, videojuegos y videos animados. Convierto una idea en algo que funciona: la diseño, la programo, la pruebo y la publico.</p>
       <div class="acts"><a class="btn" href="#apps">Ver trabajos</a><a class="btn alt" href="#contacto">Escríbeme</a></div></div>
   </div>
-  <div class="ventanas" id="ventanas">
-    <a href="#psimova"><img src="media/psi-inicio.jpg" alt=""><span><b>Web</b><i aria-hidden="true">Ver PSIMOVA</i></span></a>
-    <a href="#synapty"><img src="media/v-apps.jpg" alt=""><span><b>Apps</b><i aria-hidden="true">Ver Synapty</i></span></a>
-    <a href="#juegos"><video src="media/v-juegos.mp4" poster="media/v-juegos.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span><b>Juegos</b><i aria-hidden="true">Ver juegos</i></span></a>
-    <a href="#shorts" class="on"><video src="media/v-videos.mp4" poster="media/v-videos.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span><b>Videos</b><i aria-hidden="true">Ver 20 videos</i></span></a>
-    <a href="#colegios"><video src="media/v-colegios.mp4" poster="media/v-colegios.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span><b>Colegios</b><i aria-hidden="true">Ver cápsulas</i></span></a>
+  <div class="cuatro panel">
+  <div class="lado">
+  <div class="elige" id="elige" role="group" aria-label="Elegir qué ver"></div>
+  <div class="acts mandos"><a class="btn alt" id="verMarco" href="#shorts">Ver videos</a><button class="btn alt" type="button" id="pausa">Pausar</button></div>
   </div>
-  <div class="ayuda"><span class="raton">Pasa el cursor sobre una ventana para abrirla.</span><span class="tacto">Toca una ventana para abrirla.</span><button type="button" id="pausa">Pausar</button></div>
+  <div class="marco" id="marco">
+    <img src="media/psi-inicio.jpg" alt="Pantalla de inicio de PSIMOVA">
+    <img src="media/v-apps.jpg" alt="Tres pantallas de la app Synapty">
+    <video src="media/v-juegos.mp4" poster="media/v-juegos.jpg" muted loop playsinline preload="none" aria-label="Fragmentos de Goofy Factory Tycoon"></video>
+    <video class="on" src="media/v-videos.mp4" poster="media/v-videos.jpg" muted loop playsinline preload="none" aria-label="Fragmentos de los videos animados"></video>
+    <video src="media/v-colegios.mp4" poster="media/v-colegios.jpg" muted loop playsinline preload="none" aria-label="Fragmentos de las cápsulas para colegios"></video>
+  </div>
+  </div>
 </div>
 
 <section id="enfoque"><div class="wrap">
   <h2>En qué me enfoco</h2>
   <div class="foco">
-    <div><h3>Páginas y plataformas web</h3><p>Desde la página de un negocio hasta un sistema con usuarios, permisos e informes.</p><p><strong>Recibes</strong> la página publicada, adaptada a celular, y sus accesos. Con React, TypeScript, Node.js y PostgreSQL.</p></div>
-    <div><h3>Apps móviles</h3><p>Apps con cuentas, progreso guardado y recordatorios, fáciles de usar para cualquier persona.</p><p><strong>Recibes</strong> la app probada y lista para instalar. Con Flutter y Supabase.</p></div>
-    <div><h3>Videojuegos</h3><p>Juegos para el navegador, el celular y Roblox, con niveles, jefes y economía propia.</p><p><strong>Recibes</strong> el juego listo para publicar. Con Godot, JavaScript, Roblox Studio y Luau.</p></div>
-    <div><h3>Videos animados</h3><p>Shorts verticales de historia, geografía, animales y ciencia, con guion y voz.</p><p><strong>Recibes</strong> el video final, listo para subir. Con Blender, Three.js, Remotion y CapCut.</p></div>
-    <div><h3>Cápsulas para colegios</h3><p>Videos cortos que explican el reglamento, los protocolos y las orientaciones a estudiantes y familias.</p><p><strong>Recibes</strong> una cápsula por tema, lista para compartir por WhatsApp, redes o en clases.</p></div>
-    <div><h3>Automatización con IA</h3><p>Agentes que clasifican y gestionan correos para reducir el trabajo manual.</p><p><strong>Recibes</strong> el flujo funcionando y una guía para usarlo. Con Claude Code y APIs.</p></div>
+    <div><h3>Páginas y plataformas web</h3><div><p>Desde la página de un negocio hasta un sistema con usuarios, permisos e informes. <strong>Recibes</strong> la página publicada, adaptada a celular, y sus accesos.</p><p>React, TypeScript, Node.js y PostgreSQL</p></div></div>
+    <div><h3>Apps móviles</h3><div><p>Apps con cuentas, progreso guardado y recordatorios, fáciles de usar. <strong>Recibes</strong> la app probada y lista para instalar.</p><p>Flutter y Supabase</p></div></div>
+    <div><h3>Videojuegos</h3><div><p>Juegos para el navegador, el celular y Roblox, con niveles, jefes y economía propia. <strong>Recibes</strong> el juego listo para publicar.</p><p>Godot, JavaScript, Roblox Studio y Luau</p></div></div>
+    <div><h3>Videos animados</h3><div><p>Videos cortos de historia, geografía, animales y ciencia, con guion y voz. <strong>Recibes</strong> el video final, listo para subir.</p><p>Blender, Three.js, Remotion y CapCut</p></div></div>
+    <div><h3>Cápsulas para colegios</h3><div><p>Videos que explican el reglamento, los protocolos y las orientaciones a estudiantes y familias. <strong>Recibes</strong> una cápsula por tema, lista para compartir.</p><p>Guion, animación 2D, narración y subtítulos</p></div></div>
+    <div><h3>Automatización con IA</h3><div><p>Agentes que clasifican y gestionan correos para reducir el trabajo manual. <strong>Recibes</strong> el flujo funcionando y una guía para usarlo.</p><p>Claude Code y APIs</p></div></div>
   </div>
 </div></section>
 
 <section class="sigue" id="apps"><div class="wrap">
   <h2>Apps</h2>
   <article class="pro" id="psimova">
-    <div class="cab"><h3>PSIMOVA</h3><p>Plataforma web para el acompañamiento psicopedagógico en talleres deportivos. Reúne en un solo lugar las fichas, las observaciones, el seguimiento y los informes de cada deportista.</p></div>
+    <div class="mitad cab"><h3>PSIMOVA</h3><p>Plataforma web para el acompañamiento psicopedagógico en talleres deportivos. Reúne en un solo lugar las fichas, las observaciones, el seguimiento y los informes de cada deportista.</p></div>
     <div class="tabs" id="psiTabs" role="group" aria-label="Pantallas de PSIMOVA"></div>
     <div class="media ventana"><img id="psiImg" src="media/psi-inicio.jpg" alt="Pantalla de inicio de PSIMOVA"></div>
     <p class="pie" id="psiPie" aria-live="polite"></p>
-    <div class="puntos">
-      <div><h4 class="mini">Permisos por perfil</h4><p>Cada entrenador recibe solo a los deportistas de sus talleres. Las notas privadas y las evaluaciones completas quedan para la psicopedagoga.</p></div>
-      <div><h4 class="mini">Datos protegidos</h4><p>Verificación en dos pasos, contraseñas protegidas, bloqueo tras intentos fallidos y registro de quién creó, editó o eliminó cada dato.</p></div>
-      <div><h4 class="mini">Informes en PDF</h4><p>Redacta un borrador de 11 secciones solo con lo que está registrado, y avisa cuando falta información.</p></div>
+    <div class="cuatro ficha">
+      <div><h4 class="mini">Permisos por perfil</h4><p>Cada entrenador ve solo a los deportistas de sus talleres. Las notas privadas quedan para la psicopedagoga.</p></div>
+      <div><h4 class="mini">Datos protegidos</h4><p>Verificación en dos pasos, bloqueo tras intentos fallidos y registro de cada cambio.</p></div>
+      <div><h4 class="mini">Informes en PDF</h4><p>Redacta un borrador de 11 secciones con lo registrado y avisa si falta información.</p></div>
+      <div><h4 class="mini">Hecha con</h4><p>React, TypeScript, Node.js, PostgreSQL y SQLite.</p></div>
     </div>
-    <dl class="datos"><div><dt>Tipo</dt><dd>Plataforma web</dd></div><div><dt>Hecha con</dt><dd>React, TypeScript y Node.js</dd></div><div><dt>Base de datos</dt><dd>PostgreSQL y SQLite</dd></div></dl>
   </article>
   <article class="pro" id="synapty">
-    <div class="cab"><h3>Synapty</h3><p>App móvil para entrenar la mente. Propone seis juegos al día, ajusta la dificultad según tus resultados y te acompaña con un personaje al que le pones nombre y que evoluciona con tu constancia. Las pruebas automáticas recorren todos los juegos en sus tres niveles.</p></div>
+    <div class="mitad cab"><h3>Synapty</h3><p>App móvil para entrenar la mente. Propone seis juegos al día y te acompaña un personaje que crece contigo.</p></div>
     <div class="media fonos"><img src="media/syn2.jpg" alt="Juegos de entrenamiento del día" loading="lazy"><img src="media/syn1.jpg" alt="Inicio de Synapty con el personaje Eleonora" loading="lazy"><img src="media/syn3.jpg" alt="Pantalla de progreso" loading="lazy"></div>
-    <dl class="datos"><div><dt>Tipo</dt><dd>App móvil</dd></div><div><dt>Contenido</dt><dd>48 juegos en seis áreas</dd></div><div><dt>Hecha con</dt><dd>Flutter y Supabase</dd></div></dl>
+    <div class="cuatro ficha">
+      <div><h4 class="mini">48 juegos</h4><p>Repartidos en seis áreas y tres niveles, con pruebas automáticas que los recorren todos.</p></div>
+      <div><h4 class="mini">Se adapta a ti</h4><p>Ajusta la dificultad según tus resultados.</p></div>
+      <div><h4 class="mini">Un personaje propio</h4><p>Le pones nombre y evoluciona con tu constancia.</p></div>
+      <div><h4 class="mini">Hecha con</h4><p>Flutter y Supabase.</p></div>
+    </div>
   </article>
 </div></section>
 
 <section class="sigue" id="juegos"><div class="wrap">
   <h2>Juegos</h2>
   <article class="pro">
-    <div class="cab"><h3>Goofy Factory Tycoon</h3><p>Te regalan una fábrica donde las papas tienen piernas. Produces, combinas criaturas, cobras tus ganancias y abres nuevas sedes en la playa, el hielo, el volcán y la luna.</p></div>
-    <div class="media trailer"><video id="goofy" src="media/goofy.mp4" poster="media/goofy.jpg" playsinline preload="none" aria-label="Tráiler de Goofy Factory Tycoon"></video><button class="btn alt" id="verGoofy" type="button"><i class="tri"></i>Ver tráiler</button></div>
-    <dl class="datos"><div><dt>Género</dt><dd>Tycoon</dd></div><div><dt>Plataforma</dt><dd>Roblox</dd></div><div><dt>Hecho con</dt><dd>Roblox Studio y Luau</dd></div></dl>
+    <div class="mitad cab"><h3>Goofy Factory Tycoon</h3><p>Te regalan una fábrica donde las papas tienen piernas. Tu trabajo es hacerla crecer hasta la luna.</p></div>
+    <div class="media trailer"><video id="goofy" src="media/goofy.mp4" poster="media/goofy.jpg" playsinline preload="none" aria-label="Tráiler de Goofy Factory Tycoon"></video><button class="btn" id="verGoofy" type="button"><i class="tri"></i>Ver tráiler</button></div>
+    <div class="cuatro ficha">
+      <div><h4 class="mini">Produce y combina</h4><p>Creas criaturas, las mezclas y cobras tus ganancias.</p></div>
+      <div><h4 class="mini">Abre nuevas sedes</h4><p>En la playa, el hielo, el volcán y la luna.</p></div>
+      <div><h4 class="mini">Plataforma</h4><p>Roblox.</p></div>
+      <div><h4 class="mini">Hecho con</h4><p>Roblox Studio y Luau.</p></div>
+    </div>
   </article>
-  <article class="pro duo">
+  <article class="pro mitad duo">
     <div class="media juego"><div class="cel" id="cel"><video data-auto src="media/brote-juego.mp4" poster="media/brote.jpg" muted loop playsinline preload="none" aria-label="Partida de Brote"></video></div></div>
     <div>
       <h3>Brote</h3>
@@ -102,32 +117,42 @@
   </article>
 </div></section>
 
-<section class="dark shorts" id="shorts"><div class="wrap">
-  <div class="cab"><h2>Videos animados</h2><p>Una selección de 20 shorts verticales, ordenados por género. <span class="pista">Pasa el cursor sobre uno para verlo en movimiento y a color.</span></p></div>
+<section class="dark" id="shorts"><div class="wrap">
+  <div class="mitad cab"><h2>Videos animados</h2><p>Una selección de 20 videos cortos. Elige un género y pulsa el que quieras ver.</p></div>
   <div class="tabs" id="chips" role="group" aria-label="Elegir género"></div>
-  <div class="wall" id="wall"></div>
+  <div class="cuatro videos" id="wall"></div>
+  <div class="cuatro canales" id="canales">
+    <h3>Mis canales de YouTube</h3>
+    <a class="canal" href="https://www.youtube.com/@Pesta%C3%B1a37" target="_blank" rel="noopener noreferrer"><img src="media/canal-pestana37.jpg" alt="Logo de Pestaña 37" width="240" height="240" loading="lazy"><span><b>Pestaña 37</b><span>La mente, la psicología y la ciencia en historias animadas.</span><i><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path fill="#f00" d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.800 0 14 0 14 0S5.200 0 3 .6A3.500 3.500 0 0 0 .6 3.100 36 36 0 0 0 0 10c0 2.300.2 4.600.6 6.900A3.500 3.500 0 0 0 3 19.400c2.200.6 11 .6 11 .6s8.800 0 11-.6a3.500 3.500 0 0 0 2.400-2.500c.4-2.300.6-4.600.6-6.900s-.2-4.600-.6-6.900z"/><path fill="#fff" d="M11.200 14.300 18.500 10l-7.300-4.300z"/></svg>Ver canal</i></span></a>
+    <a class="canal" href="https://www.youtube.com/@Lic-e8w" target="_blank" rel="noopener noreferrer"><img src="media/canal-lic.jpg" alt="Logo de Lic" width="240" height="240" loading="lazy"><span><b>Lic</b><span>Noticias, datos y resúmenes de anime.</span><i><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path fill="#f00" d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.800 0 14 0 14 0S5.200 0 3 .6A3.500 3.500 0 0 0 .6 3.100 36 36 0 0 0 0 10c0 2.300.2 4.600.6 6.900A3.500 3.500 0 0 0 3 19.400c2.200.6 11 .6 11 .6s8.800 0 11-.6a3.500 3.500 0 0 0 2.400-2.500c.4-2.300.6-4.600.6-6.900s-.2-4.600-.6-6.900z"/><path fill="#fff" d="M11.200 14.300 18.500 10l-7.300-4.300z"/></svg>Ver canal</i></span></a>
+    <a class="canal" href="https://www.youtube.com/@oddatlas-k9t" target="_blank" rel="noopener noreferrer"><img src="media/canal-oddatlas.jpg" alt="Logo de oddatlas" width="240" height="240" loading="lazy"><span><b>oddatlas</b><span>Personajes y batallas de la historia, contados con animación.</span><i><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path fill="#f00" d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.800 0 14 0 14 0S5.200 0 3 .6A3.500 3.500 0 0 0 .6 3.100 36 36 0 0 0 0 10c0 2.300.2 4.600.6 6.900A3.500 3.500 0 0 0 3 19.400c2.200.6 11 .6 11 .6s8.800 0 11-.6a3.500 3.500 0 0 0 2.400-2.500c.4-2.300.6-4.600.6-6.900s-.2-4.600-.6-6.900z"/><path fill="#fff" d="M11.200 14.300 18.500 10l-7.300-4.300z"/></svg>Ver canal</i></span></a>
+  </div>
 </div></section>
 
 <section class="gris" id="colegios"><div class="wrap">
-  <div class="aula">
-    <div>
-      <h2>Para colegios</h2>
-      <p>Un reglamento de muchas páginas cuesta leerlo. Lo convierto en cápsulas animadas de menos de un minuto, para que estudiantes, familias y funcionarios lo entiendan mejor.</p>
-      <p>Cada cápsula se hace a partir del documento de tu colegio, con sus palabras y sus colores.</p>
-      <a class="btn" href="#contacto" data-pide="colegio">Pedir una cápsula</a>
-    </div>
-    <div class="capsulas" id="capsulas"></div>
+  <div class="mitad cab"><h2>Para colegios</h2>
+    <div><p>Un reglamento de muchas páginas cuesta leerlo. Lo convierto en cápsulas animadas de 45 a 90 segundos, para que estudiantes, familias y funcionarios lo entiendan mejor. Cada una se hace a partir del documento de tu colegio, con sus colores.</p>
+      <a class="btn" href="#contacto" data-pide="colegio">Pedir una cápsula</a></div></div>
+  <div class="cuatro folleto">
+    <div><h3 class="mini">Pack Comunidad Educativa 2027</h3><a class="btn alt" id="verPdf" href="propuesta-comunidad-educativa-2027.pdf" target="_blank" rel="noopener">Ver propuesta en PDF</a></div>
+    <div><b>$175.000</b><p>Pack de 5 cápsulas, de 45 a 90 segundos cada una.</p></div>
+    <div><b>$40.000</b><p>Una cápsula individual.</p></div>
+    <div><b>$28.000</b><p>Cada cápsula adicional al pack.</p></div>
+    <p class="brutos">Precios solo para las cápsulas en video, en pesos chilenos y como honorarios brutos. Las páginas web, apps y juegos se cotizan aparte.</p>
   </div>
-  <div class="puntos">
-    <div><h3 class="mini">Qué temas explica</h3><p>Reglamento interno, protocolos de actuación, convivencia educativa y orientaciones para las familias.</p></div>
-    <div><h3 class="mini">Qué incluye</h3><p>Guion, voz en español, animación y música, en formato vertical para el celular. Puede llevar subtítulos en pantalla.</p></div>
-    <div><h3 class="mini">Sin datos de estudiantes</h3><p>Los personajes son dibujos animados. No hacen falta fotos, nombres ni datos de ningún estudiante.</p></div>
+  <div class="cuatro aula">
+    <div class="capsulas" id="capsulas"></div>
+    <div class="lista">
+      <div><h3 class="mini">Qué temas explica</h3><p>Reglamento interno, protocolos de actuación, convivencia educativa y orientaciones para las familias.</p></div>
+      <div><h3 class="mini">Qué incluye</h3><p>Guion, animación, narración, música y subtítulos, en video Full HD. Trae una ronda de ajustes menores por cápsula.</p></div>
+      <div><h3 class="mini">Sin datos de estudiantes</h3><p>Los personajes son dibujos animados. No hacen falta fotos, nombres ni datos de ningún estudiante.</p></div>
+    </div>
   </div>
 </div></section>
 
 <section id="proceso"><div class="wrap">
   <h2>Cómo trabajo</h2>
-  <ol class="pasos">
+  <ol class="cuatro pasos">
     <li><h3 class="mini">Me cuentas la idea</h3><p>Qué necesitas, para quién es y para cuándo. Si tienes logo, textos o ejemplos que te gusten, mejor.</p></li>
     <li><h3 class="mini">Recibes una propuesta</h3><p>Qué incluye, cuánto cuesta y cuándo se entrega, por escrito y antes de empezar.</p></li>
     <li><h3 class="mini">Revisas los avances</h3><p>Ves el trabajo mientras se hace y pides los cambios a tiempo.</p></li>
@@ -135,10 +160,10 @@
   </ol>
 </div></section>
 
-<section class="sigue" id="preguntas"><div class="wrap pregs">
+<section class="sigue" id="preguntas"><div class="wrap mitad">
   <h2>Preguntas frecuentes</h2>
   <div>
-    <details open><summary>¿Cuánto cuesta?</summary><p>Depende de lo que incluya. Cuéntame qué necesitas y te respondo con un precio por escrito antes de empezar.</p></details>
+    <details open><summary>¿Cuánto cuesta?</summary><p>Depende de lo que incluya. Las cápsulas en video para colegios tienen <a href="#colegios">precios publicados</a>. Las páginas web, apps y juegos se cotizan aparte: cuéntame qué necesitas y te respondo con un precio por escrito antes de empezar.</p></details>
     <details><summary>¿Qué necesitas para empezar?</summary><p>Una idea clara de lo que buscas y el material que ya tengas: logo, fotos, textos, precios o documentos. Si falta algo, lo vemos juntos.</p></details>
     <details><summary>¿Necesito comprar un dominio?</summary><p>Para la página de un negocio, conviene. El dominio es el nombre de tu página, se paga cada año y queda a tu nombre. Te ayudo a elegirlo y conectarlo.</p></details>
     <details><summary>¿Puedo pedir cambios?</summary><p>Sí. La propuesta dice cuántas revisiones incluye. Lo que se agregue después se conversa y se cotiza aparte.</p></details>
@@ -146,19 +171,17 @@
   </div>
 </div></section>
 
-<section class="gris reglas" id="politicas"><div class="wrap">
-  <div class="cab"><h2>Políticas y seguridad</h2><p>Reglas claras para tu proyecto y para tus datos, escritas en palabras simples.</p></div>
-  <div class="puntos">
-    <div><h3 class="mini">Privacidad</h3><p>Esta página no usa cookies, no mide tus visitas y no te pide datos. Solo recibo lo que tú decidas escribirme.</p><a href="politicas.html#privacidad">Leer la política de privacidad</a></div>
-    <div><h3 class="mini">Seguridad</h3><p>Conexión cifrada y bloqueo de programas ajenos. En tu proyecto, las claves van fuera del código y los accesos, a tu nombre.</p><a href="politicas.html#seguridad">Ver cómo protejo tu proyecto</a></div>
-    <div><h3 class="mini">Condiciones</h3><p>Alcance, precio, fechas, cambios y entrega quedan por escrito antes de empezar.</p><a href="politicas.html#condiciones">Leer las condiciones de trabajo</a></div>
-  </div>
-</div></section>
+<section class="sigue" id="politicas"><div class="wrap"><div class="cuatro reglas">
+  <h2 class="chico">Políticas y seguridad</h2>
+  <div><h3 class="mini">Privacidad</h3><p>Esta página no usa cookies, no mide tus visitas y no te pide datos. Solo recibo lo que decidas escribirme.</p><a href="politicas.html#privacidad">Política de privacidad</a></div>
+  <div><h3 class="mini">Seguridad</h3><p>Conexión cifrada y bloqueo de programas ajenos. En tu proyecto, las claves van fuera del código y los accesos, a tu nombre.</p><a href="politicas.html#seguridad">Cómo protejo tu proyecto</a></div>
+  <div><h3 class="mini">Condiciones</h3><p>Alcance, precio, fechas, cambios y entrega quedan por escrito antes de empezar.</p><a href="politicas.html#condiciones">Condiciones de trabajo</a></div>
+</div></div></section>
 
 <section class="dark contacto" id="contacto"><div class="wrap">
-  <h2>¿Trabajamos juntos?</h2>
-  <p>Elige qué necesitas y el correo se abre con el mensaje empezado. Nada se envía hasta que tú lo decidas.</p>
-  <div class="pide" id="pide" role="group" aria-label="Qué necesitas"></div>
+  <div class="mitad cab"><h2>¿Trabajamos juntos?</h2>
+    <div><p>Elige qué necesitas y el correo se abre con el mensaje empezado. Nada se envía hasta que tú lo decidas.</p>
+      <div class="pide" id="pide" role="group" aria-label="Qué necesitas"></div></div></div>
   <a class="mail" id="correo" href="mailto:luiscornejo.soluciondigital@gmail.com">luiscornejo.soluciondigital@gmail.com</a>
   <div class="acts"><a class="btn" id="enviar" href="mailto:luiscornejo.soluciondigital@gmail.com">Escribir correo</a><button class="btn alt" id="copy" type="button">Copiar correo</button><a class="btn alt" href="https://www.instagram.com/creativeadsstudio426/" target="_blank" rel="noopener noreferrer">Ver Instagram</a><a class="btn alt" href="https://github.com/luchose10" target="_blank" rel="noopener noreferrer">Ver GitHub</a></div>
 </div></section>
