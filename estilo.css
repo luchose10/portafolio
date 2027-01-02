@@ -126,8 +126,9 @@ section{padding-block:clamp(68px,8vw,120px)}
 
 /* Colegios */
 .folleto{margin-bottom:var(--b);padding-block:24px;border-block:1px solid #c4c4c4}
-.folleto b{display:block;font-size:clamp(26px,2.6vw,38px);font-stretch:112%;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.folleto b{display:block;font-size:clamp(24px,2.2vw,32px);font-stretch:112%;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
 .folleto p{color:var(--grey);font-size:16px}.folleto .btn{margin-top:10px}
+.dark .folleto{margin:var(--b) 0 0;border-color:#3d3d3d;border-bottom:0;padding-bottom:0;scroll-margin-top:28px}.dark .folleto p{color:#cfcfcf}
 .brutos{grid-column:1/-1;max-width:none;margin-top:calc(var(--b)*-1 + 14px)}
 .capsulas{grid-column:span 3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
 .capsulas .card{font-weight:600;font-size:17px}
@@ -244,6 +245,7 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
  .fonos{height:104vw;gap:14px;padding-inline:0}.fonos img{width:47%;flex:none;border-width:6px;border-radius:26px}
  .tabs{gap:2px 14px}.tabs button{font-size:15px}
  .folleto{gap:20px 16px}.folleto>:first-child{grid-column:1/-1}.folleto>:nth-child(2){grid-column:1/-1}.folleto .btn{width:100%}.brutos{margin-top:0}
+ .dark .folleto>:nth-child(2){grid-column:auto}.dark .folleto>:nth-child(4){grid-column:1/-1}
  .capsulas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
  .capsulas .card{flex:0 0 min(68%,300px);scroll-snap-align:start}
  .pasos{gap:22px}
